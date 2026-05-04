@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashwin Sharma — AI Engineer & Innovator</title>
+  <meta name="description" content="Interactive 3D portfolio of Ashwin Sharma — AI Innovator, Full-Stack Developer, ISRO Intern." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="loader-wrap">
+      <div class="loader-orbit">
+        <div class="loader-planet"></div>
+      </div>
+      <div class="loader-pct" id="loader-pct">0%</div>
+      <p class="loader-text">Launching into orbit...</p>
+    </div>
+  </div>
+
+  <!-- CURSOR -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- NAV -->
+  <nav id="main-nav">
+    <div class="nav-logo"><span class="gold">A</span>S</div>
+    <div class="nav-links">
+      <a href="#hero" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Arsenal</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#experience" class="nav-link">Journey</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
+        <span class="theme-icon" id="theme-icon">☀️</span>
+      </button>
+      <a href="#contact" class="nav-cta">Let's Talk</a>
+    </div>
+  </nav>
+
+  <!-- SCROLL PROGRESS -->
+  <div id="scroll-progress"></div>
+
+  <!-- THREE.JS CANVAS (Solar System + Globe + 3D Objects) -->
+  <canvas id="main-canvas"></canvas>
+
+  <!-- ===== SCROLL SECTIONS ===== -->
+  <main id="scroll-content">
+
+    <!-- HERO: Solar System -->
+    <section id="hero" class="s-section" style="height:100vh">
+      <div class="hero-corner hero-tm">
+        <p class="hero-tag juggle-text" style="margin-bottom: 10px;">EXPLORE MY UNIVERSE</p>
+        <h1 class="hero-name juggle-text">ASHWIN SHARMA</h1>
+      </div>
+      <div class="hero-corner hero-bm">
+        <p class="hero-tag juggle-text">BRIDGING SOFTWARE & HARDWARE</p>
+      </div>
+    </section>
+
+    <!-- ZOOM EARTH SECTION -->
+    <section id="zoom-earth" class="s-section" style="height:300vh">
+      <div class="zoom-text-panel" id="zoom-text">
+        <div class="zt" data-step="0"><h2 class="juggle-text">Approaching Earth</h2><p class="juggle-text">Third planet from the Sun — home to 8 billion dreams.</p></div>
+        <div class="zt" data-step="1"><h2 class="juggle-text">Zooming into India</h2><p class="juggle-text">A nation of innovation, from ISRO's missions to cutting-edge AI.</p></div>
+        <div class="zt" data-step="2"><h2 class="juggle-text">Destination: Haryana</h2><p class="juggle-text">Where my journey began — an engineer forged in ambition.</p></div>
+      </div>
+    </section>
+
+    <!-- ABOUT (Interactive IDE on Laptop) -->
+    <section id="about" class="s-section content-s" style="height: 300vh; padding: 0;">
+      <div class="laptop-content-overlay" id="laptop-overlay" style="opacity:0;pointer-events:none;transform:translate(-50%,-40%);">
+        <div class="ide-window" style="background:#0c0a10;border:1px solid rgba(212,175,55,0.2);border-radius:10px;overflow:hidden;box-shadow:0 0 50px rgba(212,175,55,0.05) inset;">
+          <!-- IDE Header -->
+          <div style="display:flex;align-items:center;padding:10px 16px;background:rgba(0,0,0,0.6);border-bottom:1px solid rgba(212,175,55,0.15);">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span style="margin-left:15px;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#b0a58e;flex-grow:1;letter-spacing:1px;">ashwin_portfolio.py</span>
+            <button id="run-btn" style="background:linear-gradient(135deg,#d4af37,#f4d068);color:#000;border:none;padding:7px 18px;border-radius:6px;font-family:'Inter',sans-serif;font-weight:700;font-size:.78rem;cursor:pointer;transition:.3s;letter-spacing:1px;box-shadow:0 0 15px rgba(212,175,55,0.4);">▶ RUN</button>
+          </div>
+          <!-- Code -->
+          <div style="padding:18px 20px;font-size:.85rem;line-height:1.7;max-height:180px;overflow-y:auto;color:#e8e0d4;">
+            <pre style="margin:0;"><code><span style="color:#d4af37;font-weight:bold;">class</span> <span style="color:#f4d068;font-weight:bold;">Portfolio</span>:
+    <span style="color:#d4af37;font-weight:bold;">def</span> <span style="color:#d4af37;">__init__</span>(<span style="color:#e8e0d4">self</span>):
+        <span style="color:#e8e0d4">self</span>.name = <span style="color:#e8bca3;">"Ashwin Sharma"</span>
+        <span style="color:#e8e0d4">self</span>.role = <span style="color:#e8bca3;">"AI Engineer & ECE Innovator"</span>
+        <span style="color:#e8e0d4">self</span>.stack = [<span style="color:#e8bca3;">"Python"</span>, <span style="color:#e8bca3;">"LangChain"</span>, <span style="color:#e8bca3;">"IoT"</span>, <span style="color:#e8bca3;">"Flask"</span>]
+        <span style="color:#e8e0d4">self</span>.cert = <span style="color:#e8bca3;">"ISRO-NRSC Certified"</span>
+
+    <span style="color:#d4af37;font-weight:bold;">def</span> <span style="color:#d4af37;">launch</span>(<span style="color:#e8e0d4">self</span>):
+        <span style="color:#d4af37;font-weight:bold;">return</span> <span style="color:#e8bca3;">"Building the future, one line at a time."</span>
+
+<span style="color:#f4d068;font-weight:bold;">Portfolio</span>().launch()</code></pre>
+          </div>
+          <!-- Terminal Output -->
+          <div id="term-output" style="background:#030305;color:#d4af37;padding:16px 20px;font-family:'JetBrains Mono',monospace;font-size:.8rem;min-height:220px;max-height:280px;overflow-y:auto;border-top:1px solid rgba(212,175,55,0.1);display:flex;flex-direction:column;justify-content:flex-start;box-shadow:0 10px 30px rgba(0,0,0,0.5) inset;">
+            <div id="term-text" style="white-space:pre-wrap;"></div>
+            <div><span class="term-cursor" style="animation:blink 1s step-end infinite;color:#d4af37;">_</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- 3D ECE Object rendered by Three.js at this scroll position -->
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="s-section content-s">
+      <div class="container">
+        <div class="s-head"><span class="s-num">02</span><h2 class="s-title">TECH <span class="gold">ARSENAL</span></h2></div>
+        <div class="skills-cards" id="skills-cards"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="s-section content-s">
+      <div class="container">
+        <div class="s-head"><span class="s-num">03</span><h2 class="s-title">FEATURED <span class="gold">WORK</span></h2></div>
+        <div id="projects-list"></div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="s-section content-s">
+      <div class="container">
+        <div class="s-head"><span class="s-num">04</span><h2 class="s-title">THE <span class="gold">JOURNEY</span></h2></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="s-section content-s">
+      <div class="container">
+        <div class="s-head"><span class="s-num">05</span><h2 class="s-title">LET'S <span class="gold">CONNECT</span></h2></div>
+        <p class="contact-lead">Have a project in mind? Let's build something extraordinary together.</p>
+        <div class="contact-cards" id="contact-cards"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+      <div class="footer-inner">
+        <div class="footer-logo"><span class="gold">A</span>S</div>
+        <p class="footer-motto">Engineer. Code. Build. Repeat.</p>
+        <p class="footer-copy">&copy; 2026 Ashwin Sharma.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
